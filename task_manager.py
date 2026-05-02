@@ -2,6 +2,8 @@ import datetime
 import json
 import os 
 
+tasks = []
+
 class Task:
    id:int
    description:str
@@ -34,6 +36,11 @@ def add_task():
           json.dump([t.__dict__ for t in tasks], file, default=str, indent=4)
 
 def delete_task():
+    task_id = int(input("Enter task ID to delete: "))
+    tasks.pop(task_id)
+    if os.path.exists("tasks.json"):
+        with open("tasks.json", "w") as file:
+            json.dump([t.__dict__ for t in tasks], file, default=str, indent=4)     
     pass
 
 def update_task():
@@ -75,8 +82,8 @@ after every change in List serialize data to JSON and save in file
 if os.path.exists("tasks.json"):
       with open("tasks.json", "r") as file:
          tasks = json.load(file)
-else:
-      tasks = []
+
+
 
 print("Hello, I am your task manager!" \
 "\nSelect an option: " \
@@ -95,13 +102,13 @@ input_choice = input("Enter your choice: ")
 while input_choice != "0":
     match input_choice:
         case "1":
-            add_task()
+            add_task()  # done
         case "2":
-            delete_task()
+            delete_task()   # done
         case "3":
-            update_task()
+            update_task()  
         case "4":
-            view_tasks()
+            view_tasks()   # done
         case "5":   
             view_tasks_in_progress()
         case "6":
